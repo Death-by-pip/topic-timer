@@ -12,7 +12,7 @@ The program functions in a Python terminal. All user input is received through c
 
 ## Tech stack
 ### Language: Python
-### Libraries: none
+### Libraries: csv, time
 ### External tools: none
 ### Data storage: The program functions in its own folder. The data is saved as csv files into the output folder when the `save` command is used. Any other files should be edited indirectly, through the program.
 
@@ -24,14 +24,14 @@ TODO: This section should also include at least one example of your project runn
 
 ## Roadmap
 ### v1 - basic functionality
-- [ ] data.csv (columns: topic, duration, note)
-- [ ] variables: `timer_running`, `timer_start_time`, `topic`, `command` (used to track the command being processed)
-- [ ] `start <topic>` (at this point, there is no list to confirm that `topic` is valid. `topic` is required, as there is no default value)
-- [ ] `stop [note]` - stops the timer and records an entry in data.csv. current time - `timer_start_time` into "time", `topic` into "topic", and `note` into "note"
-- [ ] `status` - returns the current time on the timer and the current topic
-- [ ] `help [command]`
-- [ ] `exit`
-- [ ] invalid input management / error handling
+- [x] data.csv (columns: topic, duration, note)
+- [x] variables: `running`, `timer_start_time`, `topic`, `command` (used to track the command being processed)
+- [x] `start <topic>` (at this point, there is no list to confirm that `topic` is valid. `topic` is required, as there is no default value)
+- [x] `stop [note]` - stops the timer and records an entry in data.csv. current time - `timer_start_time` into "time", `topic` into "topic", and `note` into "note"
+- [x] `status` - returns the current time on the timer and the current topic
+- [x] `help [command]`
+- [x] `exit`
+- [x] invalid input management / error handling
 ### v2 - basic data management
 - [ ] variables.txt - a plain text file to store certain variables between executions of the program. any variables that are saved here will henceforth be called persistent variables
 - [ ] `save <tag>` (at this point, `save` will *require* the `tag` parameter) - duplicates data.csv into output folder with the name "data (`tag`).csv" if a duplicate name is used, the program will ask the user for confirmation before rewriting the existing file
