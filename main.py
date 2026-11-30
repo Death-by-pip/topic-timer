@@ -33,19 +33,31 @@ status - prints the current time of the timer
 
 help - lists or describes commands
 
-exit - ends the program"""
+exit - ends the program
+
+reset - wipes all entries
+
+save <tag> - saves data to the output folder
+
+term [trm] - sets or gets term"""
 
 help_dict = {
     "start": """start <topic>
 if the timer is not running, starts the timer and sets the current topic""",
     "stop": """stop [note]
-if the timer is running, stops the timer, then records the topic, duration, and note (if provided) in data.csv""",
+if the timer is running, stops the timer, then records the topic, duration, term, and note (if provided) in data.csv""",
     "status": """status
 if the timer is running, prints time since the timer was started""",
     "exit": """exit
 terminates the program""",
     "help": """help [command]
-lists all commands or describes the specified command in more detail"""
+lists all commands or describes the specified command in more detail""",
+    "reset": """reset
+resets data.csv to its empty state, with only the column labels""",
+    "save": """save <tag>
+makes a copy of data.csv in data.csv, marked with the provided tag""",
+    "term": """term [trm]
+if trm is provided, term is set to trm. otherwise, term is printed""",
 }
 
 running = False
