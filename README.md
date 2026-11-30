@@ -7,29 +7,31 @@ It can be difficult to gauge how the class struggles with different topics when 
 
 ## How It Works
 ![Diagram](diagram.png)
+
 The program functions in a Python terminal. All user input is received through commands. This is designed to be a fast, easy-to-use system that, while it might take a second to pick up for users unfamiliar with terminals, will be rather capable in it's completely finished state.
 
 ## Tech stack
-### language: Python
+### Language: Python
 ### Libraries: none
 ### External tools: none
-### Data storage: The program functions in its own folder. The data is saved as csv files into the output data when the `save` command is used. Any other files should be edited indirectly, through the program.
+### Data storage: The program functions in its own folder. The data is saved as csv files into the output folder when the `save` command is used. Any other files should be edited indirectly, through the program.
 
-TODO: This section should also include at least one example of your project running  and some example input and output.
 ## Download
+TODO: This section should also include at least one example of your project running  and some example input and output.
 1. Download this git as a zip file.
 2. Unzip the file into whatever folder you wish the program to be contained in.
-3. Run `main.exe` in this folder. You may need to [install Python](https://www.python.org/downloads/) if it does not work.
+3. Run `main.py` in this folder. You may need to [install Python](https://www.python.org/downloads/) if it does not work.
 
 ## Roadmap
 ### v1 - basic functionality
-- [ ] data.csv (columns: topic, time, note)
-- [ ] variables: `timer_running`, `timer_start_time`, `topic`, `command` (used to track the command being processed)a
+- [ ] data.csv (columns: topic, duration, note)
+- [ ] variables: `timer_running`, `timer_start_time`, `topic`, `command` (used to track the command being processed)
 - [ ] `start <topic>` (at this point, there is no list to confirm that `topic` is valid. `topic` is required, as there is no default value)
 - [ ] `stop [note]` - stops the timer and records an entry in data.csv. current time - `timer_start_time` into "time", `topic` into "topic", and `note` into "note"
 - [ ] `status` - returns the current time on the timer and the current topic
 - [ ] `help [command]`
 - [ ] `exit`
+- [ ] invalid input management / error handling
 ### v2 - basic data management
 - [ ] variables.txt - a plain text file to store certain variables between executions of the program. any variables that are saved here will henceforth be called persistent variables
 - [ ] `save <tag>` (at this point, `save` will *require* the `tag` parameter) - duplicates data.csv into output folder with the name "data (`tag`).csv" if a duplicate name is used, the program will ask the user for confirmation before rewriting the existing file
@@ -60,7 +62,7 @@ TODO: This section should also include at least one example of your project runn
 ### v5 - basic class management
 - [ ] classes.txt - a text file listing all classes. e.g. if a professor teaches one class MWF at 2:30pm and another class TR at 3:30pm. This allows users to compare the different groups they are instructing.
 - [ ] new variables: `curr_class`, `cls_day` (a single character from "MTWRF"), `cls_start_time`
-- [ ] new columns in data.csv: class, day, time
+- [ ] new columns in data.csv: class, day, start time
 - [ ] `curr_class`, `cls_day`, and `cls_start_time` are set at the beginning of the program, as, unlike topics, they will not change every time the timer is stopped and begun. Thus, `start` and `stop` don't receive many changes.
 - [ ] `stop` now records `curr_class` into "class", `cls_day` into "day", and `cls_start_time` into "time" when adding an entry to data.csv
 - [ ] `cls [class]` - gets or sets `curr_class`
@@ -78,7 +80,7 @@ TODO: This section should also include at least one example of your project runn
 - [ ] topics.txt removed
 - [ ] classes.txt removed
 - [ ] new persistent variables: `subject`
-- [ ] when the program is run for the first time, it asks the user to define `subject`, it will create corresponding `subject`.csv, `subject`.topics, and `subject`.classes files. everything that would have accessed data.csv, topics.txt, or subject.txt will now access the equivalent file corresponding to the current value of `subject` (the .topics and .classes files are plain text, but have the names for disambiguation and to discourage users from editing them directly)
+- [ ] when the program is run for the first time, it asks the user to define `subject`, it will create corresponding `subject`.csv, `subject`.topics, and `subject`.classes files. everything that would have accessed data.csv, topics.txt, or classes.txt will now access the equivalent file corresponding to the current value of `subject` (the .topics and .classes files are plain text, but have the names for disambiguation and to discourage users from editing them directly)
 - [ ] `subject [sbj]` - gets or sets `subject`
 - [ ] setting `subject` to a value that does not already have corresponding .csv, .topics, and .classes files will cause the program to ask the user if they would like it to create a new subject. if so, it will create the .csv, .topics, and .classes files
 - [ ] `save <tag>` - the saved csv files are now named "`subject` (`tag`).csv"
