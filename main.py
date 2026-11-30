@@ -1,6 +1,29 @@
 import time
 import csv
 
+def append_data(topic, duration, note):
+    with open('data.csv', mode='a', newline='', encoding='utf-8') as file:
+        writer = csv.writer(file)
+        writer.writerow([topic, duration, note])
+
+persistent_variables = {
+    "term": 0
+}
+
+def set_var(variable, value):
+    index = persistent_variables[variable]
+
+    with open("example.txt", "r", encoding="utf-8") as file:
+        lines = file.readlines()
+    lines[index] = value
+    with open("example.txt", "w", encoding="utf-8") as file:
+        file.writelines(lines)
+
+def get_var(variable):
+    with open("example.txt", "r", encoding="utf-8") as file:
+        lines = file.readlines()
+        return lines[persistent_variables[variable]].strip()
+
 help_txt = """start <topic> - starts the timer and sets the current topic
 
 stop [note] - stops the timer and records an entry in data
@@ -24,10 +47,10 @@ terminates the program""",
 lists all commands or describes the specified command in more detail"""
 }
 
-
 running = False
 timer_start_time = 0
 topic = ""
+
 while True:
     command = input("\n>>> ").split(" ")
     
@@ -52,14 +75,11 @@ while True:
     elif command[0] == "stop":
         if running:
             if len(command) == 1:
-                with open('data.csv', mode='a', newline='', encoding='utf-8') as file:
-                    writer = csv.writer(file)
-                    writer.writerow([topic, time.time(), ""])
+                append_data(topic, time.time() - timer_start_time, "")
             else:
-                with open('data.csv', mode='a', newline='', encoding='utf-8') as file:
-                    writer = csv.writer(file)
-                    writer.writerow([topic, time.time(), " ".join(command[1:])])
+                append_data(topic, time.time() - timer_start_time, " ".join(command[1:]))
             running = False
+            print("Data logged. Time: " + str(time.time() - timer_start_time))
         else:
             print("Timer isn't running!")
     elif command[0] == "status":
