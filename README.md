@@ -12,7 +12,7 @@ The program functions in a Python terminal. All user input is received through c
 
 ## Tech stack
 ### Language: Python
-### Libraries: csv, time
+### Libraries: csv, time, shutil
 ### External tools: none
 ### Data storage: The program functions in its own folder. The data is saved as csv files into the output folder when the `save` command is used. Any other files should be edited indirectly, through the program.
 
@@ -33,10 +33,10 @@ TODO: This section should also include at least one example of your project runn
 - [x] `exit`
 - [x] invalid input management / error handling
 ### v2 - basic data management
-- [ ] variables.txt - a plain text file to store certain variables between executions of the program. any variables that are saved here will henceforth be called persistent variables
-- [ ] `save <tag>` (at this point, `save` will *require* the `tag` parameter) - duplicates data.csv into output folder with the name "data (`tag`).csv" if a duplicate name is used, the program will ask the user for confirmation before rewriting the existing file
-- [ ] new persistent variables:  `term`
-- [ ] if `term` are not defined when the program is run, the program will ask the user for their values before beginning
+- [x] variables.txt - a plain text file to store certain variables between executions of the program. any variables that are saved here will henceforth be called persistent variables
+- [x] `save <tag>` (at this point, `save` will *require* the `tag` parameter) - duplicates data.csv into output folder with the name "data (`tag`).csv" if a duplicate name is used, the program will ask the user for confirmation before rewriting the existing file
+- [x] new persistent variables:  `term`
+- [x] if `term` are not defined when the program is run, the program will ask the user for their values before beginning
 - [ ] `term [trm]` - gets or sets `term`
 - [ ] `reset`
 - [ ] add columns to data.csv: term

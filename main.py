@@ -1,5 +1,6 @@
 import time
 import csv
+import shutil
 
 def append_data(topic, duration, note):
     with open('data.csv', mode='a', newline='', encoding='utf-8') as file:
@@ -51,6 +52,9 @@ running = False
 timer_start_time = 0
 topic = ""
 
+while get_var("term")=="":
+    set_var("term", input("Please label the current instructional term:\n"))
+
 while True:
     command = input("\n>>> ").split(" ")
     
@@ -87,6 +91,12 @@ while True:
             print(str(time.time() - timer_start_time))
         else:
             print("Timer isn't running!")
+    elif command[0] == "save":
+        if len(command) < 2:
+            print("missing field: <topic>")
+        else:
+            shutil.copy("data.csv", "ouput/data (" + " ".join(command[1:]) + ").csv")
+            print("Data Copied")
     elif command[0] == "exit":
         break
     else:
