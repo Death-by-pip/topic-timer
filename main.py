@@ -66,8 +66,10 @@ topic = ""
 
 while get_var("term")=="":
     set_var("term", input("Please label the current instructional term:\n"))
+# the program would technically work without term being defined, but the desired output is for it to be defined
 
 while True:
+    # the command is stripped just to ensure that leading & trailing whitespace won't be parsed as part of the command. for example, preventing term from being set to an empty value
     command = input("\n>>> ").strip().split(" ")
     
     if len(command) < 1:
@@ -75,6 +77,7 @@ while True:
     elif command[0] == "help":
         if len(command) == 1:
             print(help_txt)
+        # I don't check any command parts after the second so that if the user writes something like "help start <topic>" it'll still work
         elif command[1] in help_dict:
             print(help_dict[command[1]])
         else:
@@ -115,8 +118,6 @@ while True:
             print("missing field: <topic>")
         else:
             filename = "output/data (" + " ".join(command[1:]) + ").csv"
-            # with open(filename, "w", encoding="utf-8") as file:
-            #     pass
             shutil.copy("data.csv", filename)
             print("Data Copied")
     elif command[0] == "term":
