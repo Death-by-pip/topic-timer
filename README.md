@@ -34,13 +34,14 @@ TODO: This section should also include at least one example of your project runn
 - [x] invalid input management / error handling
 ### v2 - basic data management
 - [x] variables.txt - a plain text file to store certain variables between executions of the program. any variables that are saved here will henceforth be called persistent variables
-- [x] `save <tag>` (at this point, `save` will *require* the `tag` parameter) - duplicates data.csv into output folder with the name "data (`tag`).csv" if a duplicate name is used, the program will ask the user for confirmation before rewriting the existing file
+- [x] `save <tag>` (at this point, `save` will *require* the `tag` parameter) - duplicates data.csv into output folder with the name "data (`tag`).csv"
+- [ ] `save <tag>` - if a duplicate name is used, the program will ask the user for confirmation before rewriting the existing file
 - [x] new persistent variables:  `term`
 - [x] if `term` are not defined when the program is run, the program will ask the user for their values before beginning
-- [ ] `term [trm]` - gets or sets `term`
-- [ ] `reset`
-- [ ] add columns to data.csv: term
-- [ ] `stop [note]` records `term` into column "term"
+- [x] `term [trm]` - gets or sets `term`
+- [x] `reset`
+- [x] add columns to data.csv: term
+- [x] `stop [note]` records `term` into column "term"
 ### v3 - basic topic management
 - [ ] topics.txt - a text file listing all topics in the order they will be covered
 - [ ] new variables: `curr_topic`
@@ -90,6 +91,7 @@ TODO: This section should also include at least one example of your project runn
 - [ ] `last`
 - [ ] `save [tag]` no longer requires a tag. if it is not supplied by the user, the program will use `next_tag` as the tag and increment `next_tag`
 - [ ] alternatively, `next_tag` is not added and the default tag is the date and time the file was saved
+- [ ] make commands that make major permanent changes, such as `reset` require confirmation
 
 ## Demo
 TODO: Add video walkthrough demo.
