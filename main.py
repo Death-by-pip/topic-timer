@@ -2,10 +2,10 @@ import time
 import csv
 import shutil
 
-def append_data(topic, duration, note):
+def append_data(topic, duration, term, note):
     with open('data.csv', mode='a', newline='', encoding='utf-8') as file:
         writer = csv.writer(file)
-        writer.writerow([topic, duration, note])
+        writer.writerow([topic, duration, term, note])
 
 persistent_variables = {
     "term": 0
@@ -14,14 +14,14 @@ persistent_variables = {
 def set_var(variable, value):
     index = persistent_variables[variable]
 
-    with open("example.txt", "r", encoding="utf-8") as file:
+    with open("variables.txt", "r", encoding="utf-8") as file:
         lines = file.readlines()
     lines[index] = value
-    with open("example.txt", "w", encoding="utf-8") as file:
+    with open("variables.txt", "w", encoding="utf-8") as file:
         file.writelines(lines)
 
 def get_var(variable):
-    with open("example.txt", "r", encoding="utf-8") as file:
+    with open("variables.txt", "r", encoding="utf-8") as file:
         lines = file.readlines()
         return lines[persistent_variables[variable]].strip()
 
@@ -81,15 +81,16 @@ while True:
             print("Timer is already running!")
     elif command[0] == "stop":
         if running:
+            time_elapsed = time.time() - timer_start_time
             note = ""
             if len(command) > 1:
                 note = " ".join(command[1:])
             if "," in note:
                 print("Note cannot contain commas")
             else:
-                append_data(topic, time.time() - timer_start_time, get_var("term"), note)
+                append_data(topic, time_elapsed, get_var("term"), note)
                 running = False
-                print("Data logged. Time: " + str(time.time() - timer_start_time))
+                print("Data logged. Time: " + str(time_elapsed))
         else:
             print("Timer isn't running!")
     elif command[0] == "status":
@@ -101,7 +102,10 @@ while True:
         if len(command) < 2:
             print("missing field: <topic>")
         else:
-            shutil.copy("data.csv", "ouput/data (" + " ".join(command[1:]) + ").csv")
+            filename = "output/data (" + " ".join(command[1:]) + ").csv"
+            # with open(filename, "w", encoding="utf-8") as file:
+            #     pass
+            shutil.copy("data.csv", filename)
             print("Data Copied")
     elif command[0] == "term":
         if len(command) < 2:
@@ -117,5 +121,6 @@ while True:
         with open('data.csv', mode='w', newline='', encoding='utf-8') as file:
             writer = csv.writer(file)
             writer.writerow(["topic", "duration", "term", "note"])
+        print("All entries have been cleared")
     else:
         print("I don't know that command!")
