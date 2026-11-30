@@ -95,4 +95,4 @@ TODO: This section should also include at least one example of your project runn
 - [ ] make commands that make major permanent changes, such as `reset` require confirmation
 
 ## Demo
-TODO: Add video walkthrough demo.
+[Video Demo](https://youtu.be/rZbmaNCkG4g)
