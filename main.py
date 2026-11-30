@@ -87,11 +87,8 @@ while True:
             print("missing field: <topic>")
         elif not running:
             topic = " ".join(command[1:])
-            if "," in topic:
-                print("Topic cannot contain commas")
-            else:
-                timer_start_time = time.time()
-                running = True
+            timer_start_time = time.time()
+            running = True
         else:
             print("Timer is already running!")
     elif command[0] == "stop":
@@ -100,12 +97,9 @@ while True:
             note = ""
             if len(command) > 1:
                 note = " ".join(command[1:])
-            if "," in note:
-                print("Note cannot contain commas")
-            else:
-                append_data(topic, time_elapsed, get_var("term"), note)
-                running = False
-                print("Data logged. Time: " + str(time_elapsed))
+            append_data(topic, time_elapsed, get_var("term"), note)
+            running = False
+            print("Data logged. Time: " + str(time_elapsed))
         else:
             print("Timer isn't running!")
     elif command[0] == "status":
@@ -123,8 +117,6 @@ while True:
     elif command[0] == "term":
         if len(command) < 2:
             print(get_var("term"))
-        elif "," in " ".join(command[1:]):
-            print("Term cannot contain commas")
         else:
             set_var("term", " ".join(command[1:]))
             print("Successfully set")
