@@ -18,10 +18,9 @@ The program functions in a Python terminal. All user input is received through c
 
 ## Download
 TODO: This section should also include at least one example of your project running  and some example input and output.
-1. Download this git as a zip file.
-2. Unzip the file into whatever folder you wish the program to be contained in.
-3. create a folder titled "output" in this folder
-4. Run `main.py` in this folder. You may need to [install Python](https://www.python.org/downloads/) if it does not work.
+1. clone this repository
+3. create a folder titled "output" in the clone
+4. Run `main.py`. You may need to [install Python](https://www.python.org/downloads/).
 
 ## Roadmap
 ### v1 - basic functionality
@@ -95,4 +94,4 @@ TODO: This section should also include at least one example of your project runn
 - [ ] make commands that make major permanent changes, such as `reset` require confirmation
 
 ## Demo
-[Video Demo](https://youtu.be/rZbmaNCkG4g)
+[Video Demo](https://youtu.be/uwjsIYNIXK8)
